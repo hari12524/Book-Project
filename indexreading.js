@@ -4,40 +4,44 @@ if (!user) {
     alert("Please login to read the book");
     window.location.href = "login.html";
 }
-async function fetching(){
+
+async function fetching() {
     try {
-        let id=localStorage.getItem("bookid")
-        let response=await fetch(`https://gutendex.com/books/${id}`)
-        let jsonresponse=await response.json()
-        single(jsonresponse)
+        let id = localStorage.getItem("bookid");
+        let response = await fetch(`https://gutendex.com/books/${id}`);
+        let book = await response.json();
+        displayBook(book);
     } catch (error) {
         console.log(error);
-        
+        alert("Failed to fetch book details");
     }
 }
+
 fetching();
 
 const reading = document.getElementById("book-reading");
 
-function single(book) {
+function displayBook(book) {
     const author = book.authors.length > 0 ? book.authors[0].name : "No Author";
-    const htmlUrl = book.formats["text/html"];
+
+    // Use the HTML version
+    const htmlUrl = book.formats["text/html"] || book.formats["text/html; charset=utf-8"];
 
     reading.innerHTML = `
         <div class="pdf">
             <h2>${book.title}</h2>
             <p><b>Author:</b> ${author}</p>
             <button id="readBtn">📖 Read Book</button>
-            <div id="bookFrameContainer"></div>
         </div>
     `;
 
     document.getElementById("readBtn").addEventListener("click", () => {
-        if (htmlUrl) {
-            const container = document.getElementById("bookFrameContainer");
-            container.innerHTML = `<iframe src="${htmlUrl}" width="100%" height="600px" style="border:1px solid #ccc; margin-top:20px;"></iframe>`;
-        } else {
+        if (!htmlUrl) {
             alert("No readable version available");
+            return;
         }
+
+        // Open the HTML book in a new tab (works on GitHub Pages)
+        window.open(htmlUrl, "_target");
     });
 }

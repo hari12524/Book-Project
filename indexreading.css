@@ -1,105 +1,121 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
+/* Global styles */
 body {
-    background-color: #f5f5f5;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
     color: #333;
 }
 
-/* Navigation Bar */
+/* Navbar */
 nav {
-    background-color: #4a90e2;
-    color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px 30px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background-color: #007bff;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
 nav h2 {
+    margin: 0;
     font-size: 24px;
 }
 
 nav ul {
-    display: flex;
     list-style: none;
+    display: flex;
     gap: 20px;
+    margin: 0;
+    padding: 0;
 }
 
 nav ul li a {
-    color: white;
+    color: #fff;
     text-decoration: none;
     font-weight: 500;
-    transition: 0.3s;
+    transition: color 0.3s;
 }
 
 nav ul li a:hover {
-    text-decoration: underline;
+    color: #ffe600;
 }
 
-/* Book Reading Container */
+/* Book container */
 #book-reading {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 40px 20px;
 }
 
-/* Book Card */
+/* Book card */
 .pdf {
     background-color: #fff;
-    border-radius: 10px;
-    padding: 25px 20px;
+    padding: 30px 25px;
+    border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 700px;
+    width: 100%;
     text-align: center;
+    margin-bottom: 30px;
 }
 
 .pdf h2 {
     font-size: 28px;
     margin-bottom: 10px;
-    color: #333;
+    color: #007bff;
 }
 
 .pdf p {
     font-size: 18px;
-    margin-bottom: 20px;
-    color: #555;
+    margin-bottom: 25px;
 }
 
-/* Read Button */
+/* Read button */
 #readBtn {
-    background-color: #4a90e2;
-    color: white;
+    background-color: #28a745;
+    color: #fff;
     border: none;
     padding: 12px 25px;
-    border-radius: 5px;
-    font-size: 16px;
+    font-size: 18px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.3s;
 }
 
 #readBtn:hover {
-    background-color: #357ab8;
+    background-color: #218838;
+    transform: translateY(-2px);
 }
 
-/* iframe container styling */
-#bookFrameContainer iframe {
-    border-radius: 8px;
+/* Book content / reader */
+#bookContent {
+    width: 100%;
+    max-width: 700px;
+    height: 500px;
+    overflow-y: scroll;
+    background-color: #fafafa;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 1px solid #ccc;
+    line-height: 1.6;
+    font-size: 16px;
+    white-space: pre-wrap; /* preserves line breaks for plain text */
+    margin-bottom: 40px;
 }
 
-/* Responsive */
-@media (max-width: 600px) {
-    nav {
-        flex-direction: column;
-        gap: 10px;
-    }
+/* Optional: style links inside book content */
+#bookContent a {
+    color: #007bff;
+    text-decoration: underline;
+}
 
-    #book-reading {
-        margin: 20px 10px;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .pdf {
+        padding: 20px 15px;
     }
 
     .pdf h2 {
@@ -112,6 +128,12 @@ nav ul li a:hover {
 
     #readBtn {
         padding: 10px 20px;
-        font-size: 14px;
+        font-size: 16px;
+    }
+
+    #bookContent {
+        height: 400px;
+        font-size: 15px;
+        padding: 15px;
     }
 }
