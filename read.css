@@ -1,0 +1,90 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* NAVBAR */
+nav {
+    background-color: #0f172a;
+    color: #fff;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    font-size: 22px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: #cbd5f5;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+}
+
+/* MAIN READING CONTAINER */
+#book-reading {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* BOOK CARD */
+.pdf {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* AUTHOR */
+.pdf p {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: #334155;
+}
+
+/* IFRAME (BOOK CONTENT) */
+.pdf iframe {
+    width: 100%;
+    height: 80vh;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #book-reading {
+        padding: 10px;
+    }
+
+    .pdf iframe {
+        height: 70vh;
+    }
+}

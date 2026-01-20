@@ -1,0 +1,169 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body {
+    background-color: #f8fafc;
+}
+
+/* NAVBAR */
+nav {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    font-size: 22px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+nav ul li a {
+    color: #cbd5f5;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+}
+
+/* AUTH BUTTONS */
+#auth {
+    display: flex;
+    gap: 10px;
+}
+
+#auth button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background 0.3s, transform 0.2s;
+}
+
+/* LOGIN BUTTON */
+#auth .login {
+    background-color: #6366f1;
+    color: #ffffff;
+}
+
+#auth .login:hover {
+    background-color: #4f46e5;
+    transform: translateY(-2px);
+}
+
+/* REGISTER BUTTON */
+#auth .register {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+#auth .register:hover {
+    background-color: #15803d;
+    transform: translateY(-2px);
+}
+
+/* LOGOUT BUTTON */
+#auth button.logout {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+#auth button.logout:hover {
+    background-color: #dc2626;
+}
+
+/* MAIN GRID */
+#main {
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+/* BOOK CARD */
+#card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+#card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+/* TEXT */
+#card h1 {
+    font-size: 18px;
+    color: #0f172a;
+}
+
+#card h2 {
+    font-size: 14px;
+    color: #475569;
+    margin: 4px 0;
+}
+
+#card p {
+    font-size: 14px;
+    color: #475569;
+    margin: 8px 0;
+    line-height: 1.4;
+
+    /* limit description */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+/* READ BUTTON */
+#card button {
+    margin-top: auto;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #6366f1;
+    color: #ffffff;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#card button:hover {
+    background-color: #4f46e5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

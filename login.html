@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./login.css">
+</head>
+<body>
+    <nav>
+        <h2>📚 Book Library</h2>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Books</a></li>
+            <li><a href="#">About</a></li>
+            <li id="auth"></li>
+        </ul>
+    </nav>
+
+    
+    <div id="login">
+        <h2>Login</h2> <br>
+        <label for="">Email : </label><br>
+        <input type="text" id="email" placeholder="Enter the email Id"><br>
+        <label for="">Password : </label><br>
+        <input type="password" id="password" placeholder="Enter the Password">
+        <button onclick="login()">Login</button>
+        <p>If you are a new user.Please Sign up <a href="./register.html">Register</a></p>
+    </div>
+    <script src="./login.js"></script>
+</body>
+</html>

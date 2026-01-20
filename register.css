@@ -1,0 +1,128 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body {
+    background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+nav {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    font-size: 22px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: #cbd5f5;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+}
+
+/* REGISTER CONTAINER */
+#register {
+    background-color: #ffffff;
+    width: 380px;
+    margin: 70px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* HEADING */
+#register h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+/* LABELS */
+#register label {
+    font-size: 14px;
+    color: #475569;
+}
+
+/* INPUTS */
+#register input {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 8px 0 16px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    outline: none;
+}
+
+#register input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* BUTTON */
+#register button {
+    width: 100%;
+    padding: 12px;
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+#register button:hover {
+    background-color: #15803d;
+    transform: translateY(-2px);
+}
+
+/* LOGIN LINK */
+#register p {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+    color: #475569;
+}
+
+#register p a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+#register p a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    #register {
+        width: 90%;
+        margin: 50px auto;
+    }
+}
