@@ -15,24 +15,29 @@ async function fetching(){
         
     }
 }
-fetching()
+fetching();
 
-let reading=document.getElementById("book-reading")
-function single(hello){
-    reading.innerHTML=""
-        let div=document.createElement("div")
-        div.className="pdf"
-        let author=hello.authors.length>0?hello.authors[0].name:"No Author for this Book"
-        div.innerHTML=`
-            <p><b>Author :</b>${author}</p>
-            
-        `
-        let iframe = document.createElement("iframe");
-        iframe.src = hello.formats['text/html'];
-        iframe.width = "100%";
-        iframe.height = "800px"; 
-        iframe.style.border = "1px solid #ccc";
-        div.appendChild(iframe);
+const reading = document.getElementById("book-reading");
 
-        reading.appendChild(div)
+function single(book) {
+    const author = book.authors.length > 0 ? book.authors[0].name : "No Author";
+    const htmlUrl = book.formats["text/html"];
+
+    reading.innerHTML = `
+        <div class="pdf">
+            <h2>${book.title}</h2>
+            <p><b>Author:</b> ${author}</p>
+            <button id="readBtn">📖 Read Book</button>
+            <div id="bookFrameContainer"></div>
+        </div>
+    `;
+
+    document.getElementById("readBtn").addEventListener("click", () => {
+        if (htmlUrl) {
+            const container = document.getElementById("bookFrameContainer");
+            container.innerHTML = `<iframe src="${htmlUrl}" width="100%" height="600px" style="border:1px solid #ccc; margin-top:20px;"></iframe>`;
+        } else {
+            alert("No readable version available");
+        }
+    });
 }
