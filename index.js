@@ -31,7 +31,7 @@ function display(books){
            let btn=card.querySelector("button")
             btn.addEventListener("click",()=>{
             localStorage.setItem("bookid",book.id)
-            window.location.href="read.html"
+            window.location.href="indexreading.html"
         })
            
         main.appendChild(card)
