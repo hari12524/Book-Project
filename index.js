@@ -1,4 +1,3 @@
-
 async function fetching(){
     try {
         let response=await fetch('https://gutendex.com/books')
@@ -10,7 +9,7 @@ async function fetching(){
         
     }
 }
-fetching()
+// fetching()
 
 
 let main=document.getElementById("main")
@@ -38,6 +37,7 @@ function display(books){
         main.appendChild(card)
     }
 }
+document.addEventListener("DOMContentLoaded", fetching);
 document.addEventListener("DOMContentLoaded", () => {
     const auth = document.getElementById("auth");
     const user = localStorage.getItem("loggedinuser");
