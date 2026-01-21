@@ -1,3 +1,4 @@
+localStorage.removeItem("loggedinuser");
 async function fetching(){
     try {
         let response=await fetch('https://gutendex.com/books')
@@ -37,22 +38,38 @@ function display(books){
         main.appendChild(card)
     }
 }
+// document.addEventListener("DOMContentLoaded", () => {
+//     const auth = document.getElementById("auth");
+//     const user = localStorage.getItem("loggedinuser");
+
+//     if(user){
+//         auth.innerHTML = `<button class="login" onclick="logout()">Log out</button>`;
+//     } else {
+//         auth.innerHTML = `<button class="login" onclick="login()">Login</button>
+//                           <button class="register" onclick="register()">Register</button>`;
+//     }
+// });
+
 document.addEventListener("DOMContentLoaded", () => {
     const auth = document.getElementById("auth");
     const user = localStorage.getItem("loggedinuser");
 
-    if(user){
+    if (user) {
         auth.innerHTML = `<button class="login" onclick="logout()">Log out</button>`;
     } else {
-        auth.innerHTML = `<button class="login" onclick="login()">Login</button>
-                          <button class="register" onclick="register()">Register</button>`;
+        auth.innerHTML = `
+            <button class="login" onclick="login()">Login</button>
+            <button class="register" onclick="register()">Register</button>
+        `;
     }
 });
+
+
 
 function logout() {
     localStorage.removeItem("loggedinuser")
     alert("Log out Successful")
-    window.location.href="login.html"
+    window.location.href="index.html"
 }
 
 function login(){

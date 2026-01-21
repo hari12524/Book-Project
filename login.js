@@ -14,19 +14,21 @@ function login(){
         return;
     }
 
-    let data=JSON.parse(localStorage.getItem("users"))||[]
+     let data = JSON.parse(localStorage.getItem("users")) || [];
+
+    let isFound = false;
 
     for (const element of data) {
-        if(element.email!==emailId || element.password!==passWord){
-            alert("No credials found.Please enter correct credentials")
-            return
-        }
-        if(element.email===emailId && element.password===passWord){
+        if (element.email === emailId && element.password === passWord) {
+            isFound = true;
             localStorage.setItem("loggedinuser", emailId);
-            alert("Welcome to Book Library ")
-            window.location.href="index.html"
-            return;
+            alert("Welcome to Book Library");
+            window.location.href = "index.html";
+            break;
         }
     }
-    alert("Please enter the correct credentials")
+
+    if (!isFound) {
+        alert("No credentials found. Please enter correct credentials");
+    }
 }
